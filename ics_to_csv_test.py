@@ -57,6 +57,14 @@ def test_convert_ics_to_string():
     output = ics_to_csv.convert_ics_to_string("test_data/holidays-test.ics")
     assert "BEGIN:VCALENDAR" in output
 
+def test_export_all_calendars_in_one_stream():
+    other = (TEST_CALENDAR_STRING.replace("New Year’s Day", "Second holiday")
+             .replace("19970101", "19970103").replace("19970102", "19970104")
+             .replace("20210211T185111Z-", "20210212T185111Z-"))
+    rows = ics_to_csv.make_event_list(TEST_CALENDAR_STRING + other)
+    assert rows == TEST_EVENT_LIST + [["1997-1-3", "Second holiday"]]
+
+
 def test_make_event_list():
    
     output = ics_to_csv.make_event_list(TEST_CALENDAR_STRING)
