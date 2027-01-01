@@ -71,3 +71,11 @@ def test_make_event_list_fails():
 def test_convert_list_to_csv(cleanup_csv_test):
     ics_to_csv.convert_list_to_csv(TEST_EVENT_LIST, OUTPUT_FILE)
     assert os.path.exists(OUTPUT_FILE)
+
+
+def test_import_utf8_calendar_with_bom(tmp_path):
+    source = tmp_path / "holidays.ics"
+    text = TEST_CALENDAR_STRING.replace("New Year’s Day", "元日")
+    source.write_bytes(text.encode("utf-8-sig"))
+    calendar = ics_to_csv.convert_ics_to_string(source)
+    assert ics_to_csv.make_event_list(calendar)[1] == ["1997-1-1", "元日"]
