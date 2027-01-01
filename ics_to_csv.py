@@ -4,7 +4,7 @@ import csv
 
 def convert_ics_to_string(filename: str) -> str:
     # open the ICS file and write contents to string
-    with open(filename, 'r') as calendar_file:
+    with open(filename, 'r', encoding='utf-8-sig') as calendar_file:
         lines = calendar_file.readlines()
         if lines[0] != "BEGIN:VCALENDAR\n" or lines[len(lines)-1]!="END:VCALENDAR\n":
             raise Exception("This isn't a valid ICS file")
